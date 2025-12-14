@@ -1,0 +1,69 @@
+﻿@using CorrectionTodo.Enums
+@model List<CorrectionTodo.Models.Todo>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Todo</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+</head>
+
+<body>
+    <div class="head">
+        <img src="https://media.geeksforgeeks.org/gfg-gg-logo.svg">
+        <h1>Tasks</h1>
+    </div>
+    <div class="board">
+        <div class="column" id="todo" ondrop="drop(event, 'todo')"
+             ondragover="allowDrop(event)">
+             <hr />
+            <h2>TODO</h2>
+            <div class="task-container">
+                @foreach (var task in Model.Where(t => t.Statut == State.TODO))
+                {
+                    <div class="task" id="@task.Libelle" draggable="true" ondragstart="drag(event)">
+                        @task.Libelle
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="column" id="doing"
+             ondrop="drop(event, 'doing')"
+             ondragover="allowDrop(event)">
+            <h2>DOING</h2>
+            <hr>
+            <div class="task-container">
+                @foreach (var task in Model.Where(t => t.Statut == State.DOING))
+                {
+                    <div class="task" id="@task.Libelle" draggable="true" ondragstart="drag(event)">
+                        @task.Libelle
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="column" id="done"
+             ondrop="drop(event, 'done')"
+             ondragover="allowDrop(event)">
+            <h2>DONE</h2>
+            <hr>
+            <div class="task-container">
+                @foreach (var task in Model.Where(t => t.Statut == State.DONE))
+                {
+                    <div class="task" id="@task.Libelle" draggable="true" ondragstart="drag(event)">
+                        @task.Libelle
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <a class="btn btn-primary" asp-controller="Todos" asp-action="Add"> Add new </a>
+
+    <script src="~/js/script.js"></script>
+</body>
+
+</html>
